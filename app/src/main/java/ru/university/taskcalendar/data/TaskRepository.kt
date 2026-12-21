@@ -18,4 +18,10 @@ class TaskRepository(private val taskDao: TaskDao) {
     suspend fun delete(task: Task) = taskDao.delete(task)
 
     suspend fun getTasksCount(): Int = taskDao.getTasksCount()
+
+    suspend fun getDatesWithTasksInMonth(monthPrefix: String): List<String> =
+        taskDao.getDatesWithTasksInMonth(monthPrefix)
+
+    suspend fun getTaskCountByDate(date: String): Int =
+        taskDao.getTaskCountByDate(date)
 }

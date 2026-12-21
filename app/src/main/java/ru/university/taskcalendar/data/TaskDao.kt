@@ -31,4 +31,10 @@ interface TaskDao {
 
     @Query("SELECT COUNT(*) FROM tasks")
     suspend fun getTasksCount(): Int
+
+    @Query("SELECT DISTINCT date FROM tasks WHERE date LIKE :monthPrefix || '%'")
+    suspend fun getDatesWithTasksInMonth(monthPrefix: String): List<String>
+
+    @Query("SELECT COUNT(*) FROM tasks WHERE date = :selectedDate")
+    suspend fun getTaskCountByDate(selectedDate: String): Int
 }

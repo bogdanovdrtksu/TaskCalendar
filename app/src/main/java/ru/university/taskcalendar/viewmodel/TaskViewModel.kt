@@ -57,4 +57,10 @@ class TaskViewModel(application: Application) : AndroidViewModel(application) {
             }
         }
     }
+
+    suspend fun getDatesWithTasksInMonth(monthPrefix: String): List<String> =
+        repository.getDatesWithTasksInMonth(monthPrefix)
+
+    suspend fun getTaskCountByDate(date: String): Int =
+        repository.getTaskCountByDate(date)
 }

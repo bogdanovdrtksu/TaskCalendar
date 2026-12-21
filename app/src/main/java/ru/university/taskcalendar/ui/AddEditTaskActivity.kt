@@ -45,6 +45,10 @@ class AddEditTaskActivity : AppCompatActivity() {
         toolbar = findViewById(R.id.toolbar)
 
         taskId = intent.getIntExtra("task_id", -1)
+        val presetDate = intent.getStringExtra("preset_date")
+        if (taskId == -1 && !presetDate.isNullOrBlank()) {
+            etDate.setText(presetDate)
+        }
 
         toolbar.setNavigationOnClickListener { finish() }
 
