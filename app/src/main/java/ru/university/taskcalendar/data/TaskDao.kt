@@ -28,4 +28,7 @@ interface TaskDao {
 
     @Query("SELECT * FROM tasks WHERE id = :taskId LIMIT 1")
     suspend fun getTaskById(taskId: Int): Task?
+
+    @Query("SELECT COUNT(*) FROM tasks")
+    suspend fun getTasksCount(): Int
 }
