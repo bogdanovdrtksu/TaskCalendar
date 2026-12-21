@@ -11,6 +11,7 @@ import com.google.android.material.button.MaterialButton
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
 import kotlinx.coroutines.launch
+import ru.university.taskcalendar.NotificationScheduler
 import ru.university.taskcalendar.R
 import ru.university.taskcalendar.model.Task
 import ru.university.taskcalendar.viewmodel.TaskViewModel
@@ -46,9 +47,6 @@ class AddEditTaskActivity : AppCompatActivity() {
 
         taskId = intent.getIntExtra("task_id", -1)
         val presetDate = intent.getStringExtra("preset_date")
-        if (taskId == -1 && !presetDate.isNullOrBlank()) {
-            etDate.setText(presetDate)
-        }
 
         toolbar.setNavigationOnClickListener { finish() }
 
@@ -66,6 +64,9 @@ class AddEditTaskActivity : AppCompatActivity() {
             }
         } else {
             toolbar.title = "Новая задача"
+            if (!presetDate.isNullOrBlank()) {
+                etDate.setText(presetDate)
+            }
         }
 
         etDate.setOnClickListener { showDatePicker() }
@@ -120,6 +121,7 @@ class AddEditTaskActivity : AppCompatActivity() {
         }
 
         if (existingTask != null) {
+            NotificationScheduler.cancel(this, existingTask!!.id)
             val updated = existingTask!!.copy(
                 title = title,
                 description = description,
@@ -127,16 +129,18 @@ class AddEditTaskActivity : AppCompatActivity() {
                 time = time
             )
             viewModel.updateTask(updated)
+            NotificationScheduler.schedule(this, updated)
         } else {
-            viewModel.addTask(
-                Task(
-                    title = title,
-                    description = description,
-                    date = date,
-                    time = time,
-                    isDone = false
-                )
+            val newTask = Task(
+                title = title,
+                description = description,
+                date = date,
+                time = time,
+                isDone = false
             )
+            viewModel.addTask(newTask)
+            val tempId = (title + date + time).hashCode()
+            NotificationScheduler.schedule(this, newTask.copy(id = tempId))
         }
         Toast.makeText(this, "Сохранено", Toast.LENGTH_SHORT).show()
         finish()

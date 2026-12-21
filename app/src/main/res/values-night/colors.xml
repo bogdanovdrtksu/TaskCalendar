@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="mint_primary">#26A69A</color>
+    <color name="mint_primary_dark">#004D40</color>
+    <color name="mint_accent">#26A69A</color>
+    <color name="mint_background">#121212</color>
+    <color name="white">#FFFFFF</color>
+    <color name="black">#E0E0E0</color>
+    <color name="text_secondary">#B0B0B0</color>
+    <color name="dark_background">#121212</color>
+</resources>
