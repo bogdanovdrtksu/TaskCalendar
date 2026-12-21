@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">Календарь задач</string>
+    <string name="stub_title_1">Покормить кота</string>
+    <string name="stub_desc_1">Купить влажный корм и наполнитель</string>
+    <string name="stub_title_2">Лабораторная по Android</string>
+    <string name="stub_desc_2">Доделать RecyclerView до пятницы</string>
+    <string name="stub_title_3">Позвонить маме</string>
+    <string name="stub_desc_3">Обсудить выходные</string>
+    <string name="stub_title_4">Тренировка</string>
+    <string name="stub_desc_4">Бег 3 км вечером</string>
+</resources>
