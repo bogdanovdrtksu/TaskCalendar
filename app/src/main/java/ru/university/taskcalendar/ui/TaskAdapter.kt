@@ -9,9 +9,15 @@ import ru.university.taskcalendar.R
 import ru.university.taskcalendar.model.Task
 
 class TaskAdapter(
-    private val tasks: List<Task>,
     private val onItemClick: (Task) -> Unit
 ) : RecyclerView.Adapter<TaskAdapter.TaskViewHolder>() {
+
+    private var tasks: List<Task> = emptyList()
+
+    fun submitList(newTasks: List<Task>) {
+        tasks = newTasks
+        notifyDataSetChanged()
+    }
 
     class TaskViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         val tvTitle: TextView = view.findViewById(R.id.tvTaskTitle)
@@ -30,7 +36,8 @@ class TaskAdapter(
         val task = tasks[position]
         holder.tvTitle.text = task.title
         holder.tvDescription.text = task.description
-        holder.tvDate.text = task.date
+        val dateTime = if (task.time.isNotBlank()) "${task.date} ${task.time}" else task.date
+        holder.tvDate.text = dateTime
         holder.tvStatus.text = if (task.isDone) "Выполнено" else "Не выполнено"
         holder.tvStatus.setTextColor(
             if (task.isDone) 0xFF2E7D32.toInt() else 0xFFC62828.toInt()
